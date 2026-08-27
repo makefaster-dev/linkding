@@ -66,7 +66,8 @@ ENV VIRTUAL_ENV=/etc/linkding/.venv
 ENV PATH="/etc/linkding/.venv/bin:$PATH"
 # Generate static files
 RUN mkdir data && \
-    python manage.py collectstatic
+    python manage.py collectstatic && \
+    python manage.py precompress_static
 
 # Limit file descriptors used by uwsgi, see https://github.com/sissbruecker/linkding/issues/453
 ENV UWSGI_MAX_FD=4096
